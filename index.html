@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Smart Print | خصم 50% على طباعة الملازم</title>
+<meta name="claude:search" content="صفحة عروض لمكتبة Smart Print: خصم 50% على طباعة الملازم والمستندات لمتابعي صفحة الفيسبوك. تضغط متابعة فيظهر كوبون الخصم.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Lalezar&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#1746a2;--paper:#fff;--ink:#13213f;--hi:#ffe14d;--pink:#d6176c}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0c1c40;--paper:#17264a;--ink:#f2f5ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.8 Cairo,Tahoma,sans-serif;padding:max(20px,env(safe-area-inset-top)) 14px max(20px,env(safe-area-inset-bottom))}
+main{max-width:480px;margin:auto;background:var(--paper);padding:28px 26px 30px;border-radius:4px;box-shadow:-8px 8px 0 var(--hi)}
+.brand{direction:ltr;text-align:right;font:700 20px Cairo,sans-serif;margin:0 0 18px;border-bottom:3px double}
+h1{font:400 clamp(36px,10vw,52px)/1.35 Lalezar,Cairo,sans-serif;margin:0 0 10px}
+p{margin:0 0 16px}
+.coupon{border:3px dashed var(--pink);text-align:center;padding:18px 12px;margin:22px 0}
+.num{font:400 96px/1.2 Lalezar,Cairo,sans-serif;color:var(--pink)}
+.hidden{filter:blur(12px);user-select:none}
+.code{display:none;background:var(--hi);color:#13213f;font-weight:700;font-size:24px;padding:4px 16px;direction:ltr}
+.open .num{filter:none}.open .code{display:inline-block}
+.btn{display:block;background:#1877f2;color:#fff;text-align:center;text-decoration:none;font-weight:700;font-size:20px;padding:14px;border-radius:8px}
+.btn:focus-visible{outline:4px solid var(--hi);outline-offset:3px}
+ol{padding-inline-start:22px;margin:24px 0 0}
+</style>
+</head>
+<body>
+<main>
+  <p class="brand">Smart Print</p>
+  <h1>اطبع ملازمك بنص التمن</h1>
+  <p>خصم 50% على طباعة الملازم والمستندات لمتابعي صفحتنا على فيسبوك.</p>
+  <div class="coupon" id="coupon" aria-live="polite">
+    <div class="num hidden" id="num">50%</div>
+    <p id="msg">تابع الصفحة علشان الخصم يظهرلك</p>
+    <span class="code">SMART50</span>
+  </div>
+  <a class="btn" id="follow" href="https://www.facebook.com/share/1FKtZzcTq8/?mibextid=wwXIfr" target="_blank" rel="noopener">تابع صفحتنا على فيسبوك</a>
+  <ol>
+    <li>اضغط على زرار المتابعة واعمل Follow للصفحة.</li>
+    <li>ارجع هنا وخد سكرين شوت للكوبون.</li>
+    <li>في المكتبة، ورّي الموظف الكوبون وإنك متابع الصفحة.</li>
+  </ol>
+</main>
+<script>
+// ضع رابط صفحتك هنا
+const PAGE_URL = "https://www.facebook.com/share/1FKtZzcTq8/?mibextid=wwXIfr";
+const btn = document.getElementById("follow");
+btn.href = PAGE_URL;
+function reveal(){
+  document.getElementById("coupon").classList.add("open");
+  document.getElementById("num").classList.remove("hidden");
+  document.getElementById("msg").textContent = "كوبون الخصم بتاعك. ورّيه في المكتبة مع متابعتك للصفحة.";
+}
+btn.addEventListener("click", reveal);
+</script>
+</body>
+</html>
